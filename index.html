@@ -347,6 +347,19 @@
     .toc-sidebar::-webkit-scrollbar {
       width: 4px;
     }
+    /* Table of Contents - Desktop & Mobile */
+    .toc-sidebar {
+      position: sticky;
+      top: 5rem;
+      height: calc(100vh - 6rem);
+      overflow-y: auto;
+      padding-right: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .toc-sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
     .toc-sidebar::-webkit-scrollbar-thumb {
       background: var(--border-color);
       border-radius: 2px;
@@ -388,6 +401,48 @@
       background: rgba(56, 189, 248, 0.05);
     }
 
+    /* Mobile TOC Collapsible Drawer */
+    .mobile-toc-container {
+      display: none;
+      margin-bottom: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+
+    .mobile-toc-toggle {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1rem 1.25rem;
+      color: var(--accent-primary);
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .mobile-toc-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      padding: 0 1.25rem;
+    }
+
+    .mobile-toc-container.active .mobile-toc-content {
+      max-height: 600px;
+      padding: 0 1.25rem 1.25rem;
+      overflow-y: auto;
+    }
+
+    .mobile-toc-container.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
     .article-content {
       min-width: 0;
     }
@@ -395,7 +450,7 @@
     /* Architecture Visual Callouts */
     .arch-card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
       margin: 2rem 0;
     }
@@ -438,6 +493,7 @@
       color: #e2e8f0;
       overflow-x: auto;
       margin: 1rem 0 1.5rem;
+      -webkit-overflow-scrolling: touch;
     }
 
     /* Comparison Table Styling */
@@ -448,10 +504,12 @@
       border-radius: 0.75rem;
       border: 1px solid var(--border-color);
       background: var(--bg-card);
+      -webkit-overflow-scrolling: touch;
     }
 
     table.comparison-table {
       width: 100%;
+      min-width: 650px;
       border-collapse: collapse;
       text-align: left;
       font-size: 0.95rem;
@@ -481,7 +539,7 @@
 
     .badge {
       display: inline-block;
-      padding: 0.2rem 0.6rem;
+      padding: 0.25rem 0.6rem;
       border-radius: 0.25rem;
       font-size: 0.8rem;
       font-weight: 600;
@@ -522,9 +580,10 @@
 
     .faq-button {
       width: 100%;
+      min-height: 52px;
       background: none;
       border: none;
-      padding: 1.5rem;
+      padding: 1.25rem 1.5rem;
       text-align: left;
       color: var(--text-main);
       font-size: 1.125rem;
@@ -643,13 +702,60 @@
       font-size: 0.875rem;
     }
 
-    /* Responsive Queries */
+    /* Responsive Media Queries */
     @media (max-width: 1024px) {
       .main-wrapper {
         grid-template-columns: 1fr;
+        padding: 1.5rem 1.25rem 4rem;
       }
       .toc-sidebar {
         display: none;
+      }
+      .mobile-toc-container {
+        display: block;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-nav {
+        padding: 0.875rem 1rem;
+      }
+      .brand-logo {
+        font-size: 1.1rem;
+      }
+      .btn-cta {
+        padding: 0.6rem 1rem;
+        font-size: 0.875rem;
+      }
+      .hero-container {
+        padding: 2.5rem 1rem 1.5rem;
+      }
+      .hero-subhead {
+        font-size: 1.0625rem;
+      }
+      .arch-card {
+        padding: 1.25rem;
+      }
+      .faq-button {
+        font-size: 1rem;
+        padding: 1rem;
+      }
+      .cta-band {
+        padding: 2.5rem 1.25rem;
+        margin-top: 3rem;
+      }
+      footer {
+        padding: 3rem 1rem 1.5rem;
+      }
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.75rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .footer-container {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -700,6 +806,32 @@
 
     <!-- Article Content -->
     <main class="article-content">
+
+      <!-- Mobile Table of Contents Accordion -->
+      <div class="mobile-toc-container">
+        <button class="mobile-toc-toggle" id="mobileTocBtn">
+          <span>Table of Contents</span>
+          <svg class="faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </button>
+        <div class="mobile-toc-content">
+          <ul class="toc-nav" style="border-left: none; padding-top: 0.5rem;">
+            <li><a href="#section-1">1. Introduction & 2026 Landscape</a></li>
+            <li><a href="#section-2">2. Origins & Philosophical Models</a></li>
+            <li><a href="#section-3">3. Architecture Deep-Dive</a></li>
+            <li><a href="#section-4">4. Rendering Pipelines</a></li>
+            <li><a href="#section-5">5. Comparison Table</a></li>
+            <li><a href="#section-6">6. Performance Analysis</a></li>
+            <li><a href="#section-7">7. State & OTA Updates</a></li>
+            <li><a href="#section-8">8. Testing & DevOps Pipelines</a></li>
+            <li><a href="#section-9">9. DX & Enterprise Case Studies</a></li>
+            <li><a href="#section-10">10. Choice by App Category</a></li>
+            <li><a href="#section-11">11. India & Mumbai Ecosystem</a></li>
+            <li><a href="#section-12">12. Strategic Decision Framework</a></li>
+            <li><a href="#section-13">13. FAQ Section</a></li>
+            <li><a href="#section-14">14. Project Scoping CTA</a></li>
+          </ul>
+        </div>
+      </div>
 
       <!-- Section 1 -->
       <section id="section-1">
@@ -964,12 +1096,12 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
       <section id="section-9">
         <h2>9. Developer Experience & Real-World Use Cases</h2>
         <p>
-          Proven track records at global scale demonstrate the enterprise readiness of both technologies.
+          Proven track records at global scale demonstrate the enterprise readiness of both technologies. Leading engineering consultancies, specialized <strong>flutter app development companies</strong>, and experienced <strong>react native app development companies</strong> deploy these frameworks to achieve rapid feature delivery and platform reliability.
         </p>
 
         <h3>React Native Showcase</h3>
         <p>
-          React Native is chosen by companies needing web-to-mobile code sharing, platform-native look and feel, and aggressive feature update delivery schedules:
+          React Native is chosen by engineering teams needing web-to-mobile code sharing, platform-native look and feel, and aggressive feature update delivery schedules:
         </p>
         <ul>
           <li><strong>Shopify:</strong> Standardized all mobile development across its merchant apps on React Native, sharing extensive component logic with React web platforms.</li>
@@ -979,7 +1111,7 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
 
         <h3>Flutter Showcase</h3>
         <p>
-          Flutter is selected by brands requiring custom brand identity, pixel-perfect visual styling, and unified multi-device experiences:
+          Flutter is selected by <strong>flutter app development companies</strong> and global brands requiring custom brand identity, pixel-perfect visual styling, and unified multi-device experiences:
         </p>
         <ul>
           <li><strong>Google Pay:</strong> Re-architected its global payment infrastructure around Flutter, enabling a single codebase to serve hundreds of millions of users across diverse device ecosystems.</li>
@@ -992,7 +1124,7 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
       <section id="section-10">
         <h2>10. Framework Choice by App Category</h2>
         <p>
-          Selecting between React Native and Flutter varies based on target application categories and client requirements:
+          Selecting between React Native and Flutter varies based on target application categories and client requirements evaluated by global <strong>mobile app development companies</strong>:
         </p>
 
         <h3 id="ecommerce-section">Ecommerce Apps — When Each Wins</h3>
@@ -1002,12 +1134,12 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
 
         <h3 id="ios-section">iOS Apps — Native Feel vs. Pixel Parity</h3>
         <p>
-          For <strong>ios app development companies</strong>, React Native naturally delivers an authentic Apple design language because it instantiates actual iOS <code>UIKit</code> components under the hood, seamlessly responding to native OS features like Dynamic Type, VoiceOver accessibility, and system context menus. Flutter offers precise control over every pixel, making it preferred when brand identity demands identical custom UI elements across iOS and Android rather than default Apple human interface guidelines.
+          For specialized <strong>ios app development companies</strong>, React Native naturally delivers an authentic Apple design language because it instantiates actual iOS <code>UIKit</code> components under the hood, seamlessly responding to native OS features like Dynamic Type, VoiceOver accessibility, and system context menus. Flutter offers precise control over every pixel, making it preferred when brand identity demands identical custom UI elements across iOS and Android rather than default Apple human interface guidelines.
         </p>
 
         <h3 id="ai-section">AI-Powered Apps — Local Model Streaming & Real-Time UIs</h3>
         <p>
-          For <strong>ai app development companies</strong> building LLM interfaces, real-time audio streaming, or on-device computer vision apps, both frameworks excel in different areas:
+          For innovative <strong>ai app development companies</strong> building LLM interfaces, real-time audio streaming, or on-device computer vision apps, both frameworks excel in different areas:
         </p>
         <ul>
           <li><strong>React Native (JSI Sync Bindings):</strong> Allows synchronous zero-copy C++ integration with local AI execution runtimes like <code>llama.cpp</code>, <code>CoreML</code>, or <code>TensorFlow Lite</code> native bindings.</li>
@@ -1019,17 +1151,17 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
       <section id="section-11">
         <h2>11. India & Mumbai Context</h2>
         <p>
-          Global enterprises outsourcing mobile product engineering frequently evaluate <strong>top mobile app development companies india</strong> for scale, engineering maturity, and cost efficiency.
+          Global enterprises outsourcing mobile product engineering frequently evaluate <strong>top mobile app development companies india</strong> and <strong>top app development companies india</strong> for scale, engineering maturity, and cost efficiency.
         </p>
         <p>
           Leading <strong>top app development companies india</strong> rarely restrict themselves to a single framework. Instead, they maintain dual specialized engineering centers for both React Native and Flutter. This dual capability allows consultancies to match stack architecture directly to client team capabilities, legacy infrastructure, and deployment requirements.
         </p>
         <p>
-          When evaluating <strong>mobile app development companies in mumbai</strong> or broad Indian engineering hubs, enterprise CTOs should inspect specific architectural qualifications:
+          When evaluating premier <strong>mobile app development companies in mumbai</strong> or leading <strong>app development companies mumbai</strong>, enterprise CTOs should inspect specific architectural qualifications:
         </p>
         <ul>
           <li><strong>New Architecture Mastery:</strong> Ensure that <strong>app development companies mumbai</strong> are building with React Native JSI, Fabric, and TurboModules rather than outdated legacy JSON bridge code patterns.</li>
-          <li><strong>Impeller & Native Integration:</strong> Verify that Flutter development teams understand native platform channels, Dart FFI, and GPU optimization via the Impeller engine.</li>
+          <li><strong>Impeller & Native Integration:</strong> Verify that Flutter development teams at <strong>mobile app development companies in mumbai</strong> understand native platform channels, Dart FFI, and GPU optimization via the Impeller engine.</li>
         </ul>
       </section>
 
@@ -1037,7 +1169,7 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
       <section id="section-12">
         <h2>12. Strategic Verdict & How to Choose</h2>
         <p>
-          Selecting the ideal mobile framework requires aligning technical capabilities with business goals. As one of the <strong>best app development companies</strong> guidance models highlights:
+          Selecting the ideal mobile framework requires aligning technical capabilities with business goals. As one of the <strong>best app development companies</strong> decision guidance models highlights:
         </p>
 
         <div class="arch-card-grid">
@@ -1062,7 +1194,7 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
           </div>
         </div>
         <p>
-          Both frameworks are mature, battle-tested enterprise technologies. The optimal decision comes down to team capabilities, deployment model preferences, and UI design standards.
+          Both frameworks are mature, battle-tested enterprise technologies utilized by the world's <strong>best app development companies</strong>. The optimal decision comes down to team capabilities, deployment model preferences, and UI design standards.
         </p>
       </section>
 
@@ -1206,6 +1338,20 @@ const result = global.NativeCalculatorModule.calculateComplexVectors(vectorA, ve
 
   <!-- Interactive Scripts -->
   <script>
+    // Mobile TOC Toggle
+    const mobileTocBtn = document.getElementById('mobileTocBtn');
+    if (mobileTocBtn) {
+      mobileTocBtn.addEventListener('click', () => {
+        mobileTocBtn.parentElement.classList.toggle('active');
+      });
+      // Close mobile TOC when a link is clicked
+      document.querySelectorAll('.mobile-toc-content a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileTocBtn.parentElement.classList.remove('active');
+        });
+      });
+    }
+
     // Accordion Toggle Script
     document.querySelectorAll('.faq-button').forEach(button => {
       button.addEventListener('click', () => {
